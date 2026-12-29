@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lo Stile di Silvia - Parrucchiera a Grisignano di Zocco</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                Lo Stile <span>di Silvia</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">Chi Sono</a></li>
+                <li><a href="#services">Servizi</a></li>
+                <li><a href="#staff">Il Salone</a></li>
+                <li><a href="#reviews">Esperienze</a></li>
+                <li><a href="#booking">Prenota</a></li>
+                <li><a href="#contatti">Dove Siamo</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1 data-hero-title>Sentiti a casa, <strong>esci bellissima.</strong></h1>
+                <p data-hero-subtitle>Passione, consulenza personalizzata e le migliori tecniche di colorazione nel cuore di Grisignano.</p>
+                <a href="#booking" class="btn-primary">Prenota il tuo momento</a>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Benvenuta da Silvia</h2>
+                    <p data-about-text>Nel nostro salone non trovi solo una parrucchiera, ma un'amica esperta che sa ascoltare. Specializzata in Balayage, colorazioni luminose ed Extension, metto amore in ogni dettaglio: dalla consulenza iniziale al caffè di benvenuto, fino ai consigli per gestire i tuoi capelli a casa.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=700&fit=crop" alt="Silvia nel suo salone" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services">
+            <div class="section-header">
+                <h2>I Nostri Trattamenti</h2>
+                <p>Consulenza inclusa in ogni servizio per esaltare la tua bellezza naturale</p>
+            </div>
+            <div class="services-container" id="services-container">
+                <!-- Popolato via JS -->
+            </div>
+        </section>
+
+        <section id="staff" class="staff">
+            <div class="section-header">
+                <h2>Le Mani Esperte</h2>
+                <p>Un team affiatato al tuo servizio</p>
+            </div>
+            <div class="staff-grid" id="staff-grid">
+                <!-- Popolato via JS -->
+            </div>
+        </section>
+
+        <section id="reviews" class="reviews">
+            <div class="section-header">
+                <h2>Le Voce delle Nostre Clienti</h2>
+                <p>Valutato 5.0 su Google (34 recensioni)</p>
+            </div>
+            <div class="reviews-grid" id="reviews-grid">
+                <!-- Popolato via JS -->
+            </div>
+        </section>
+
+        <section id="booking" class="booking">
+            <div class="section-header">
+                <h2>Prenota in un Click</h2>
+                <p>Scegli il tuo trattamento senza attese telefoniche</p>
+            </div>
+            <div class="booking-form-wrapper">
+                <form id="booking-form" novalidate>
+                    <input type="hidden" id="booking-service-id" name="serviceId">
+                    <input type="hidden" id="booking-staff-id" name="staffId">
+                    <input type="hidden" id="booking-duration" name="duration">
+                    <input type="hidden" id="booking-price" name="price">
+
+                    <!-- Step 1: Servizio -->
+                    <fieldset class="booking-step" data-step="1">
+                        <legend>1. Scegli l'esperienza</legend>
+                        <div class="service-options" id="service-options"></div>
+                    </fieldset>
+
+                    <!-- Step 2: Staff -->
+                    <fieldset class="booking-step" data-step="2" hidden>
+                        <legend>2. Con chi desideri l'appuntamento?</legend>
+                        <div class="staff-options" id="staff-options"></div>
+                        <label class="any-staff-option">
+                            <input type="radio" name="staffChoice" value="any" id="any-staff">
+                            <span>Chiunque sia disponibile prima</span>
+                        </label>
+                    </fieldset>
+
+                    <!-- Step 3: Data e Orario -->
+                    <fieldset class="booking-step" data-step="3" hidden>
+                        <legend>3. Quando ti è più comodo?</legend>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="booking-date">Data</label>
+                                <input type="date" id="booking-date" name="date" required>
+                                <span class="error-message" id="date-error" hidden></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Orario ideale</label>
+                            <div class="time-slots" id="time-slots" role="radiogroup"></div>
+                            <span class="error-message" id="time-error" hidden></span>
+                        </div>
+                    </fieldset>
+
+                    <!-- Step 4: Dati cliente -->
+                    <fieldset class="booking-step" data-step="4" hidden>
+                        <legend>4. I tuoi dati di contatto</legend>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="client-name">Nome e Cognome</label>
+                                <input type="text" id="client-name" name="name" required placeholder="Elena Rossi">
+                            </div>
+                            <div class="form-group">
+                                <label for="client-phone">Cellulare (per conferma SMS/WhatsApp)</label>
+                                <input type="tel" id="client-phone" name="phone" required placeholder="348 000 0000">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="client-email">Email</label>
+                                <input type="email" id="client-email" name="email" required placeholder="elena@esempio.it">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="client-notes">Note per Silvia</label>
+                            <textarea id="client-notes" name="notes" rows="3" placeholder="Vorrei fare anche una consulenza per il colore..."></textarea>
+                        </div>
+                    </fieldset>
+
+                    <!-- Riepilogo -->
+                    <div class="booking-summary" id="booking-summary" hidden>
+                        <h3>Riepilogo del tuo momento</h3>
+                        <dl class="summary-list">
+                            <dt>Trattamento</dt>
+                            <dd id="summary-service"></dd>
+                            <dt>Specialista</dt>
+                            <dd id="summary-staff"></dd>
+                            <dt>Data e Ora</dt>
+                            <dd><span id="summary-date"></span> alle <span id="summary-time"></span></dd>
+                            <dt>Durata stimata</dt>
+                            <dd id="summary-duration"></dd>
+                            <dt>Prezzo</dt>
+                            <dd id="summary-price"></dd>
+                        </dl>
+                    </div>
+
+                    <!-- Navigazione -->
+                    <div class="step-navigation">
+                        <button type="button" class="btn-outline btn-prev" hidden>Indietro</button>
+                        <button type="button" class="btn-primary btn-next">Avanti</button>
+                        <button type="submit" class="btn-primary btn-submit" hidden>Conferma Appuntamento</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contatti">
+        <div class="footer-content">
+            <div class="footer-info">
+                <h3 data-footer-name>Lo Stile di Silvia</h3>
+                <p><strong>Indirizzo:</strong> <span data-footer-address>Via Giuseppe Mazzini, 23, 36040 Grisignano di Zocco (VI)</span></p>
+                <p><strong>Telefono/WhatsApp:</strong> <a href="tel:3480981761" data-footer-phone>348 098 1761</a></p>
+                <p><strong>Email:</strong> <a href="mailto:info@lostiledisilvia.it" data-footer-email>info@lostiledisilvia.it</a></p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/lostiledisilvia" target="_blank" aria-label="Facebook">📘 Facebook</a>
+                    <a href="https://www.instagram.com/lostile.disilvia" target="_blank" aria-label="Instagram">📷 Instagram</a>
+                </div>
+            </div>
+            <div>
+                <h3>Orari del Salone</h3>
+                <ul class="hours-list" id="hours-list"></ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Lo Stile Di Silvia Di Bonfiglioli Silvia - P.IVA 03919020242. Tutti i diritti riservati.</p>
+        </div>
+    </footer>
+
+    <!-- Modal Successo -->
+    <div class="success-modal" id="success-modal" hidden>
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-icon">✓</div>
+            <h2>Ci vediamo in Salone!</h2>
+            <p>Grazie <strong id="modal-client-name"></strong>, ti aspettiamo con un buon caffè o tè!</p>
+            <div class="modal-details" id="modal-details"></div>
+            <p class="modal-note">Ti invieremo un promemoria al numero <strong id="modal-client-phone"></strong> prima dell'appuntamento.</p>
+            <button class="btn-primary modal-close" type="button">Perfetto, a presto!</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
