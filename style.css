@@ -1578,6 +1578,17 @@ section {
     opacity: 0.35;
     cursor: not-allowed;
     background: #f1f1f1;
+    text-decoration: line-through;
+}
+
+.availability-info {
+    margin-top: 0.65rem;
+    font-size: 0.88rem;
+    color: var(--text-medium);
+}
+
+.availability-info.is-error {
+    color: var(--error);
 }
 
 .time-slots-empty {

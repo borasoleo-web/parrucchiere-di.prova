@@ -27,6 +27,7 @@ const DAY_SHORT_IT = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
 const MONTH_SHORT_IT = ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'];
 
 let noticeResizeObserver = null;
+let availabilityRequestId = 0;
 
 document.addEventListener('DOMContentLoaded', () => {
   renderNoticeBanner();
@@ -678,16 +679,89 @@ function setupDateInput() {
   renderQuickDates();
 }
 
+function fetchBookedTimes(date) {
+  return new Promise((resolve, reject) => {
+    const endpoint = config.booking.googleCalendarAvailabilityUrl.trim();
+    const callbackName = `availabilityCallback_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+    const script = document.createElement('script');
+    let timeoutId;
+
+    const cleanup = () => {
+      window.clearTimeout(timeoutId);
+      delete window[callbackName];
+      script.remove();
+    };
+
+    window[callbackName] = result => {
+      cleanup();
+      if (!result || result.error) {
+        reject(new Error(result?.error || 'Risposta non valida dal calendario.'));
+        return;
+      }
+
+      const validIntervals = Array.isArray(result.busy) && result.busy.every(interval =>
+        Number.isInteger(interval.start) &&
+        Number.isInteger(interval.end) &&
+        interval.start >= 0 &&
+        interval.end <= 1440 &&
+        interval.start < interval.end
+      );
+      if (!validIntervals) {
+        reject(new Error('Il calendario ha restituito intervalli non validi.'));
+        return;
+      }
+      resolve(result.busy);
+    };
+
+    script.onerror = () => {
+      cleanup();
+      reject(new Error('Impossibile raggiungere il calendario.'));
+    };
+
+    timeoutId = window.setTimeout(() => {
+      cleanup();
+      reject(new Error('Il calendario non ha risposto in tempo.'));
+    }, 10000);
+
+    try {
+      const url = new URL(endpoint);
+      if (url.protocol !== 'https:') {
+        throw new Error('L’indirizzo del calendario deve usare HTTPS.');
+      }
+      url.searchParams.set('date', date);
+      url.searchParams.set('callback', callbackName);
+      script.src = url.toString();
+      script.async = true;
+      document.head.appendChild(script);
+    } catch (error) {
+      cleanup();
+      reject(error);
+    }
+  });
+}
+
+function isSlotBooked(time, duration, busyIntervals) {
+  const [hours, minutes] = time.split(':').map(Number);
+  const start = hours * 60 + minutes;
+  return busyIntervals.some(interval =>
+    start < interval.end && start + duration > interval.start
+  );
+}
+
 function generateTimeSlots() {
   const container = document.getElementById('time-slots');
   const dateInput = document.getElementById('booking-date');
   const closedInfo = document.getElementById('closed-day-info');
+  const availabilityInfo = document.getElementById('availability-info');
   if (!container || !dateInput) return;
+  const requestId = ++availabilityRequestId;
+  const previouslySelectedTime = state.selectedTime;
+  state.selectedTime = null;
 
   if (!dateInput.value) {
     container.innerHTML = '';
     if (closedInfo) closedInfo.hidden = true;
-    state.selectedTime = null;
+    if (availabilityInfo) availabilityInfo.hidden = true;
     updateWizardButtons();
     return;
   }
@@ -700,11 +774,11 @@ function generateTimeSlots() {
 
   if (!salonHours || !salonHours.open) {
     container.innerHTML = '';
+    if (availabilityInfo) availabilityInfo.hidden = true;
     if (closedInfo) {
       closedInfo.hidden = false;
       closedInfo.textContent = `Il salone è chiuso in questo giorno (${salonHours?.label || 'Chiuso'}). Scegli una delle date disponibili qui sopra.`;
     }
-    state.selectedTime = null;
     updateWizardButtons();
     return;
   }
@@ -720,7 +794,7 @@ function generateTimeSlots() {
       end = sSchedule.end;
     } else {
       container.innerHTML = `<p class="time-slots-empty">${escapeHtml(state.selectedStaff.name)} non è disponibile in questa giornata. Prova un'altra data o scegli "Primo operatore disponibile".</p>`;
-      state.selectedTime = null;
+      if (availabilityInfo) availabilityInfo.hidden = true;
       updateWizardButtons();
       return;
     }
@@ -746,50 +820,87 @@ function generateTimeSlots() {
   }
 
   const allSlots = [...morning, ...afternoon];
-  if (state.selectedTime && !allSlots.includes(state.selectedTime)) {
-    state.selectedTime = null;
-  }
-
   if (allSlots.length === 0) {
     container.innerHTML = `<p class="time-slots-empty">Nessun orario disponibile per la durata selezionata (${duration} min) in questo giorno.</p>`;
+    if (availabilityInfo) availabilityInfo.hidden = true;
     updateWizardButtons();
     return;
   }
 
-  const renderGroup = (title, items) => {
-    if (!items.length) return '';
-    return `
-      <div class="slot-group">
-        <p class="slot-group-title">${title}</p>
-        <div class="time-slots-grid">
-          ${items.map(timeStr => `
-            <button type="button" class="time-slot${state.selectedTime === timeStr ? ' selected' : ''}" data-time="${timeStr}" aria-pressed="${state.selectedTime === timeStr}">
-              ${timeStr}
-            </button>
-          `).join('')}
-        </div>
-      </div>
-    `;
-  };
+  const endpoint = config.booking.googleCalendarAvailabilityUrl.trim();
+  if (!endpoint) {
+    container.innerHTML = '<p class="time-slots-empty">La verifica delle prenotazioni non è ancora configurata.</p>';
+    setAvailabilityMessage('Collega il calendario per mostrare gli orari realmente disponibili.', true);
+    updateWizardButtons();
+    return;
+  }
 
-  container.innerHTML = renderGroup('Mattina', morning) + renderGroup('Pomeriggio', afternoon);
+  container.innerHTML = '<p class="time-slots-empty">Controllo gli orari sul calendario…</p>';
+  setAvailabilityMessage('Verifica disponibilità in corso.');
+  updateWizardButtons();
 
-  container.querySelectorAll('.time-slot').forEach(btn => {
-    btn.addEventListener('click', () => {
-      container.querySelectorAll('.time-slot').forEach(b => {
-        b.classList.remove('selected');
-        b.setAttribute('aria-pressed', 'false');
+  fetchBookedTimes(dateInput.value)
+    .then(busyIntervals => {
+      if (requestId !== availabilityRequestId || dateInput.value !== formatIsoDate(date)) return;
+
+      const renderGroup = (title, items) => {
+        if (!items.length) return '';
+        return `
+          <div class="slot-group">
+            <p class="slot-group-title">${title}</p>
+            <div class="time-slots-grid">
+              ${items.map(timeStr => {
+                const booked = isSlotBooked(timeStr, duration, busyIntervals);
+                const selected = !booked && previouslySelectedTime === timeStr;
+                if (selected) state.selectedTime = timeStr;
+                return `
+                  <button type="button" class="time-slot${selected ? ' selected' : ''}${booked ? ' disabled' : ''}" data-time="${timeStr}" aria-pressed="${selected}"${booked ? ` disabled aria-label="${timeStr}, già prenotato" title="Già prenotato"` : ''}>
+                    ${timeStr}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      };
+
+      container.innerHTML = renderGroup('Mattina', morning) + renderGroup('Pomeriggio', afternoon);
+      container.querySelectorAll('.time-slot:not(:disabled)').forEach(btn => {
+        btn.addEventListener('click', () => {
+          container.querySelectorAll('.time-slot').forEach(slot => {
+            slot.classList.remove('selected');
+            slot.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('selected');
+          btn.setAttribute('aria-pressed', 'true');
+          state.selectedTime = btn.dataset.time;
+          state.maxReachedStep = Math.max(state.maxReachedStep, 4);
+          updateStepperUI();
+          updateWizardButtons();
+        });
       });
-      btn.classList.add('selected');
-      btn.setAttribute('aria-pressed', 'true');
-      state.selectedTime = btn.dataset.time;
-      state.maxReachedStep = Math.max(state.maxReachedStep, 4);
-      updateStepperUI();
+
+      const availableCount = container.querySelectorAll('.time-slot:not(:disabled)').length;
+      setAvailabilityMessage(availableCount
+        ? 'Disponibilità aggiornata dal calendario.'
+        : 'Non ci sono orari liberi per questo servizio nella data scelta.');
+      updateWizardButtons();
+    })
+    .catch(error => {
+      if (requestId !== availabilityRequestId) return;
+      console.error('Errore durante la verifica del calendario:', error);
+      container.innerHTML = '<p class="time-slots-empty">Non posso verificare gli orari. Riprova tra poco o contatta il salone.</p>';
+      setAvailabilityMessage('Verifica del calendario non riuscita. Nessun orario è selezionabile finché non viene ripristinato il collegamento.', true);
       updateWizardButtons();
     });
-  });
+}
 
-  updateWizardButtons();
+function setAvailabilityMessage(message, isError = false) {
+  const info = document.getElementById('availability-info');
+  if (!info) return;
+  info.textContent = message;
+  info.classList.toggle('is-error', isError);
+  info.hidden = !message;
 }
 
 // 10. Wizard Navigazione, Stepper, Riepilogo & Invio

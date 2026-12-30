@@ -34,8 +34,8 @@ export const config = {
   contacts: {
     address: "Via Giuseppe Mazzini, 23, 36040 Grisignano di Zocco (VI)",
     mapsLink: "https://maps.google.com/?q=Via+Giuseppe+Mazzini+23+Grisignano+di+Zocco",
-    phone: "+39 351 539 5663",
-    whatsapp: "3515395663",
+    phone: "+39 348 098 1761",
+    whatsapp: "3480981761",
     social: {
       instagram: "https://www.instagram.com/",
       facebook: "https://www.facebook.com/",
@@ -57,6 +57,7 @@ export const config = {
   // 6. Impostazioni Canali di Prenotazione
   booking: {
     slotDuration: 30, // minuti
+    googleCalendarAvailabilityUrl: "https://script.google.com/macros/s/AKfycbzWsaaFfptb1267E_Rc6FjB8f6xxiaBmkwCoOys5RNKbivpvNCC5mqwLJiJ5JJ7NbMK_A/exec", // URL del deployment Google Apps Script
     enablePhoneCall: true,
     enableWhatsAppBooking: true,
     whatsappConfirmationMessage: "Ciao {salonName}, vorrei richiedere una prenotazione per {service} il giorno {date} alle {time}. Nome: {clientName}, Tel: {clientPhone}",
