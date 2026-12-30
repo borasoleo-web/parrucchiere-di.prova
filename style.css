@@ -1581,16 +1581,6 @@ section {
     text-decoration: line-through;
 }
 
-.availability-info {
-    margin-top: 0.65rem;
-    font-size: 0.88rem;
-    color: var(--text-medium);
-}
-
-.availability-info.is-error {
-    color: var(--error);
-}
-
 .time-slots-empty {
     font-size: 0.9rem;
     color: var(--text-medium);
@@ -1598,6 +1588,124 @@ section {
     padding: 1rem;
     border-radius: var(--radius-md);
     text-align: center;
+}
+
+body.admin-page {
+    padding-bottom: 0;
+    background: var(--light-bg);
+}
+
+.admin-header,
+.admin-content {
+    width: min(100% - 2rem, 760px);
+    margin: 0 auto;
+}
+
+.admin-header {
+    padding: 1.5rem 0 0.75rem;
+}
+
+.admin-header a {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.admin-header h1 {
+    margin-top: 0.75rem;
+}
+
+.admin-content {
+    padding: 0.5rem 0 2rem;
+}
+
+.admin-card {
+    margin-top: 1.25rem;
+    padding: 1.25rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-card h2 {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+}
+
+.admin-card form {
+    display: grid;
+    gap: 0.7rem;
+}
+
+.admin-card form label {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.admin-card form input,
+.admin-card form select {
+    min-height: 44px;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font: inherit;
+}
+
+.admin-card form button {
+    justify-self: start;
+    margin-top: 0.5rem;
+}
+
+.admin-dashboard-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.admin-secondary-button {
+    min-height: 40px;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--text-dark);
+    font: inherit;
+    cursor: pointer;
+}
+
+.admin-list-title {
+    margin-top: 1.75rem;
+}
+
+.admin-table-wrap {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 0.65rem 0.45rem;
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.admin-status {
+    margin-top: 1rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+}
+
+.admin-status.is-error {
+    background: var(--error-bg);
+    color: var(--error);
 }
 
 /* Form Campi — font-size: 16px evita lo zoom automatico su iOS Safari */
