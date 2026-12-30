@@ -1,0 +1,44 @@
+{
+  "reviews": [
+    {
+      "id": 1,
+      "author": "Marzia P.",
+      "rating": 5,
+      "text": "Ho avuto un’esperienza davvero positiva! Silvia è stata professionale, attenta e disponibile fin dal primo momento. Ha capito subito ciò che desideravo e il risultato ha superato le mie aspettative!",
+      "service": "Balayage & Tinta",
+      "staff": "Silvia Bonfiglioli"
+    },
+    {
+      "id": 2,
+      "author": "Judit Iakob",
+      "rating": 5,
+      "text": "Super soddisfatta! È bravissima, disponibile e sa davvero capire quello che vuoi. Risultato bellissimo e ambiente accogliente. Ci tornerò sicuramente, la consiglio di cuore!",
+      "service": "Taglio & Piega",
+      "staff": "Silvia Bonfiglioli"
+    },
+    {
+      "id": 3,
+      "author": "Fabiana Porri",
+      "rating": 5,
+      "text": "Silvia ha tanta passione e competenza, ogni volta che vado mi lascio consigliare da lei, e il risultato è sempre perfetto! Capelli lucidissimi e piega perfetta. Consiglio vivamente il suo salone.",
+      "service": "Piega & Trattamento",
+      "staff": "Silvia Bonfiglioli"
+    },
+    {
+      "id": 4,
+      "author": "Debora Mazzaretto",
+      "rating": 5,
+      "text": "Ho avuto un’esperienza a 5 stelle dal momento in cui sono entrata. Le ragazze sono disponibili e professionali... mi sono affidata a loro per l'applicazione di extension e devo dire che il lavoro è stato impeccabile!",
+      "service": "Applicazione Extension",
+      "staff": "Silvia Bonfiglioli"
+    },
+    {
+      "id": 5,
+      "author": "Anna Rosu",
+      "rating": 5,
+      "text": "Una volta scoperto questo salone, non lo lasci più. Ti senti curata dal primo istante, con quei piccoli dettagli che fanno la differenza: ti accomodi, ti offrono un caffè, un tè e poi si inizia.",
+      "service": "Colore & Cura",
+      "staff": "Silvia Bonfiglioli"
+    }
+  ]
+}
