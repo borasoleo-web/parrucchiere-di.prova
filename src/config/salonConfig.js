@@ -60,7 +60,7 @@ export const config = {
     slotDuration: 30, // minuti
     enablePhoneCall: true,
     enableWhatsAppBooking: true,
-    enableEmailBooking: true,
+    enableEmailBooking: false,
     emailTo: "borasoleo@gmail.com",
     whatsappConfirmationMessage: "Ciao {salonName}, vorrei richiedere una prenotazione per {service} il giorno {date} alle {time}. Nome: {clientName}, Tel: {clientPhone}",
     salonWhatsAppMessage: "Nuova prenotazione da confermare: {clientName} per {service} il {date} alle {time}. Tel: {clientPhone}"
