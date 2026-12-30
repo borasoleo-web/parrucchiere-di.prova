@@ -932,6 +932,11 @@ footer {
     margin-right: 8px;
 }
 
+.btn-primary:disabled {
+    opacity: 0.8;
+    cursor: wait;
+}
+
 @keyframes spin {
     to { transform: rotate(360deg); }
 }
