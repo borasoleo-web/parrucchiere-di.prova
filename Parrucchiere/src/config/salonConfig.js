@@ -34,8 +34,8 @@ export const config = {
   contacts: {
     address: "Via Giuseppe Mazzini, 23, 36040 Grisignano di Zocco (VI)",
     mapsLink: "https://maps.google.com/?q=Via+Giuseppe+Mazzini+23+Grisignano+di+Zocco",
-    phone: "+39 348 098 1761",
-    whatsapp: "3480981761",
+    phone: "+39 351 539 5663",
+    whatsapp: "3515395663",
     social: {
       instagram: "https://www.instagram.com/",
       facebook: "https://www.facebook.com/",
