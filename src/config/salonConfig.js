@@ -35,7 +35,7 @@ export const config = {
     address: "Via Giuseppe Mazzini, 23, 36040 Grisignano di Zocco (VI)",
     mapsLink: "https://maps.google.com/?q=Via+Giuseppe+Mazzini+23+Grisignano+di+Zocco",
     phone: "+39 351 539 5663",
-    whatsapp: "393515395663",
+    whatsapp: "3515395663",
     email: "info@atelierhairstudio.it",
     social: {
       instagram: "https://www.instagram.com/",
