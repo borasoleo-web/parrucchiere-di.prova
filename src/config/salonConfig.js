@@ -1,65 +1,88 @@
-// ===== CONFIGURAZIONE SALONE (UNICA FONTE DI DATI) =====
+// ===== CONFIGURAZIONE SALONE (UNICA FONTE DI DATI PER IL TEMPLATE VENDIBILE) =====
 
-// ⚙️ Impostazioni generali
 export const config = {
-  // Brand & Stile
+  // 1. Brand & Stile
   brand: {
-    name: "Salone Demo Hair Studio",
-    slogan: "La tua bellezza, la nostra passione.",
-    logo: "/images/logo.png",
-    primaryColor: "#4a5d4e", // Verde salvia
-    accentColor: "#bfa588",   // Oro/bronzo
-    favicon: "/images/favicon.png"
+    name: "Atelier Hair Studio",
+    slogan: "Il tuo stile, senza attese.",
+    logoText: "Atelier",
+    logoSubtext: "Hair Studio",
+    primaryColor: "#4a5d4e", // Verde salvia elegante
+    accentColor: "#bfa588",   // Oro / Bronzo
+    bgLight: "#f9f7f5"
   },
 
-  // Contatti
+  // 2. Dati Fiscali & Legali (Obbligatori per legge in Italia)
+  legal: {
+    companyName: "Atelier Hair Studio di Mario Rossi",
+    vatNumber: "IT 03919020242",
+    taxCode: "RSSMRA80A01F205Z",
+    privacyPolicyUrl: "#privacy-modal",
+    cookiePolicyUrl: "#cookie-modal"
+  },
+
+  // 3. Banner Avvisi & Chiusura Ferie (Dinamico)
+  notice: {
+    enabled: true,
+    type: "info", // "info", "warning", "closure"
+    title: "✨ Promo Primavera:",
+    message: "Prenota online il tuo Balayage e ricevi in omaggio il trattamento Gloss lucidante!",
+    closable: true
+  },
+
+  // 4. Contatti & Social
   contacts: {
-    address: "Via Giuseppe Mazzini, 23, 36040 Grisignano di Zocco VI",
-    mapsLink: "https://maps.app.goo.gl/YOUR_MAPS_LINK",
+    address: "Via Giuseppe Mazzini, 23, 36040 Grisignano di Zocco (VI)",
+    mapsLink: "https://maps.google.com/?q=Via+Giuseppe+Mazzini+23+Grisignano+di+Zocco",
     phone: "+39 348 098 1761",
     whatsapp: "3480981761",
-    email: "info@salonedemo.it",
+    email: "info@atelierhairstudio.it",
     social: {
-      instagram: "https://www.instagram.com/salonedemo",
-      facebook: "https://www.facebook.com/salonedemo",
-      tiktok: "https://www.tiktok.com/@salonedemo"
+      instagram: "https://www.instagram.com/",
+      facebook: "https://www.facebook.com/",
+      tiktok: "https://www.tiktok.com/"
     }
   },
 
-  // Orari e disponibilità
+  // 5. Orari di Apertura
   hours: {
-    monday: { open: false, start: "09:00", end: "19:00" },
-    tuesday: { open: true, start: "09:00", end: "19:00" },
-    wednesday: { open: true, start: "09:00", end: "19:00" },
-    thursday: { open: true, start: "09:00", end: "19:00" },
-    friday: { open: true, start: "09:00", end: "19:00" },
-    saturday: { open: true, start: "08:30", end: "17:00" },
-    sunday: { open: false }
+    monday: { open: false, label: "Chiuso" },
+    tuesday: { open: true, start: "09:00", end: "19:00", label: "09:00 - 19:00" },
+    wednesday: { open: true, start: "09:00", end: "19:00", label: "09:00 - 19:00" },
+    thursday: { open: true, start: "09:00", end: "19:00", label: "09:00 - 19:00" },
+    friday: { open: true, start: "09:00", end: "19:00", label: "09:00 - 19:00" },
+    saturday: { open: true, start: "08:30", end: "17:00", label: "08:30 - 17:00" },
+    sunday: { open: false, label: "Chiuso" }
   },
 
-  // Impostazioni di prenotazione
+  // 6. Impostazioni Canali di Prenotazione
   booking: {
     slotDuration: 30, // minuti
     enablePhoneCall: true,
     enableWhatsAppBooking: true,
     enableEmailBooking: true,
-    // Email form (Web3Forms)
-    emailFormAccessKey: "YOUR_WEB3FORMS_ACCESS_KEY",
-    // Messaggio WhatsApp di conferma per il cliente
-    whatsappConfirmationMessage: "Ciao {clientName}, ti confermiamo l'appuntamento da {salonName} per {service} il {date} alle {time}. A presto!",
-    // Messaggio WhatsApp per il salone (inviato via email)
-    salonWhatsAppMessage: "Nuova prenotazione: {clientName}, {service}, {date} {time}. Tel: {clientPhone}"
+    emailTo: "borasoleo@gmail.com",
+    whatsappConfirmationMessage: "Ciao {salonName}, vorrei richiedere una prenotazione per {service} il giorno {date} alle {time}. Nome: {clientName}, Tel: {clientPhone}",
+    salonWhatsAppMessage: "Nuova prenotazione da confermare: {clientName} per {service} il {date} alle {time}. Tel: {clientPhone}"
   },
 
-  // Catalogo servizi (demo)
+  // 7. Catalogo Servizi Completo (Diviso per Categoria)
   services: [
     {
-      id: "balayage",
+      id: "balayage-signature",
       category: "Colore & Luce",
       name: "Balayage Signature",
       duration: 180,
       price: 95,
-      description: "Schiariture naturali e sfumature sartoriali"
+      description: "Schiariture naturali a mano libera con sfumature sartoriali e tonalizzazione inclusa."
+    },
+    {
+      id: "colore-gloss",
+      category: "Colore & Luce",
+      name: "Colore Base + Gloss",
+      duration: 90,
+      price: 55,
+      description: "Copertura ricrescita al 100% con bagni di luce ravvivanti ad alta brillantezza."
     },
     {
       id: "taglio-donna",
@@ -67,154 +90,105 @@ export const config = {
       name: "Taglio Donna Personalizzato",
       duration: 60,
       price: 45,
-      description: "Consulenza inclusa per un look perfetto"
+      description: "Consulenza d'immagine, lavaggio curativo, taglio sartoriale e piega inclusa."
     },
     {
-      id: "piega",
+      id: "piega-trattamento",
       category: "Taglio & Stile",
-      name: "Piega & Trattamento",
+      name: "Piega & Ritual Hair Spa",
       duration: 45,
       price: 25,
-      description: "Lavaggio curativo + massaggio cutaneo"
+      description: "Lavaggio con massaggio cutaneo rilassante, maschera specifica e piega duratura."
+    },
+    {
+      id: "ricostruzione-cheratina",
+      category: "Trattamenti Spa",
+      name: "Ricostruzione alla Cheratina",
+      duration: 60,
+      price: 65,
+      description: "Trattamento intensivo rinvigorente per riparare e ripristinare la fibra capillare."
+    },
+    {
+      id: "extension-su-misura",
+      category: "Trattamenti Spa",
+      name: "Applicazione Extension",
+      duration: 120,
+      price: "Su consulenza",
+      description: "Integrazione ciocche naturali per volume e lunghezza da sogno."
     }
   ],
 
-  // Team (demo)
+  // 8. Team Operatori
   staff: [
     {
-      id: "silvia",
-      name: "Silvia Bonfiglioli",
-      role: "Parrucchiera - Fondatrice",
-      photo: "/images/staff/silvia.jpg",
-      specialties: ["Balayage", "Colorazione luminosa"],
-      services: ["balayage", "taglio-donna"],
-      schedule: {
-        monday: { available: false },
-        tuesday: { available: true, start: "09:00", end: "19:00" },
-        wednesday: { available: true, start: "09:00", end: "19:00" },
-        thursday: { available: true, start: "09:00", end: "19:00" },
-        friday: { available: true, start: "09:00", end: "19:00" },
-        saturday: { available: true, start: "08:30", end: "17:00" },
-        sunday: { available: false }
-      },
-      bio: "Fondatrice dello studio, esperta in Balayage e colorazioni naturali. 20+ anni di esperienza."
+      id: "silvia-b",
+      name: "Silvia",
+      role: "Art Director & Master Colorist",
+      photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop&crop=face",
+      bio: "Specializzata in tecniche di schiaritura Balayage e correzioni colore. Oltre 15 anni di esperienza nel settore.",
+      services: ["balayage-signature", "colore-gloss", "taglio-donna", "ricostruzione-cheratina"]
+    },
+    {
+      id: "marco-v",
+      name: "Marco",
+      role: "Senior Stylist",
+      photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face",
+      bio: "Esperto in tagli geometrici, pieghe mossa naturali e trattamenti curativi per cute e capello.",
+      services: ["taglio-donna", "piega-trattamento", "ricostruzione-cheratina"]
     }
   ],
 
-  // SEO e meta
-  seo: {
-    title: "Salone Demo Hair Studio - Prenota il tuo appuntamento",
-    description: "Parrucchiere professionale a Grisignano di Zocco. Balayage, tagli personalizzati, piega. Prenota online in 30 secondi.",
-    keywords: "parrucchiere, balayage, taglio donna, piega, Grisignano di Zocco, prenotazione online",
-    image: "https://salonedemo.it/og-image.jpg"
+  // 9. Galleria Foto Lavori Reali (Showcase Prima / Dopo & Salone)
+  gallery: [
+    {
+      title: "Balayage Biondo Sabbia",
+      category: "Colorazione",
+      image: "https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&h=600&fit=crop"
+    },
+    {
+      title: "Taglio Bob & Piega Mossa",
+      category: "Taglio",
+      image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=600&fit=crop"
+    },
+    {
+      title: "Trattamento Gloss & Lucentezza",
+      category: "Cura",
+      image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&h=600&fit=crop"
+    },
+    {
+      title: "Interno Salone & Area Spa",
+      category: "Salone",
+      image: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&h=600&fit=crop"
+    }
+  ],
+
+  // 10. Recensioni Reali dei Clienti (Social Proof)
+  reviews: [
+    {
+      name: "Marzia P.",
+      rating: 5,
+      text: "Ho avuto un'esperienza davvero positiva! Silvia è stata professionale e attenta fin dal primo momento. Il Balayage è venuto perfetto!",
+      date: "Recensione Google 5.0 ★"
+    },
+    {
+      name: "Fabiana P.",
+      rating: 5,
+      text: "Silvia e il suo team hanno una grande passione. Capelli lucidissimi e piega che dura giorni. Salone consigliatissimo!",
+      date: "Recensione Google 5.0 ★"
+    },
+    {
+      name: "Anna R.",
+      rating: 5,
+      text: "Ti senti coccolata dal primo istante: caffè di benvenuto, consulenza attenta e grande puntualità negli orari.",
+      date: "Recensione Google 5.0 ★"
+    }
+  ],
+
+  // 11. Tracciamento Analytics (opzionale)
+  analytics: {
+    googleAnalyticsId: "", // Es: "G-XXXXXXXXXX"
+    facebookPixelId: ""    // Es: "1234567890"
   }
 };
 
-// Funzione per ottenere un servizio specifico
-export function getService(serviceId) {
-  for (const cat of config.services) {
-    const svc = cat.find(s => s.id === serviceId);
-    if (svc) return { ...svc, category: cat.category };
-  }
-  return null;
-}
-
-// Funzione per ottenere lo staff disponibile per un servizio
-export function getAvailableStaff(serviceId) {
-  return config.staff.filter(member =>
-    member.services.includes(serviceId)
-  );
-}
-
-// Funzione per formattare gli orari
-export function formatTime(timeStr) {
-  return timeStr.replace(/\s+/g, '');
-}
-
-// Funzione per generare il messaggio WhatsApp dinamico
-export function generateWhatsAppMessage(bookingData) {
-  const {
-    clientName, phone, serviceId, staffId, date, time, notes
-  } = bookingData;
-  const service = getService(serviceId);
-  const staff = staffId ? config.staff.find(s => s.id === staffId) : null;
-
-  const msg = config.booking.whatsappConfirmationMessage
-    .replace('{clientName}', clientName)
-    .replace('{salonName}', config.brand.name)
-    .replace('{service}', service?.name || 'Servizio')
-    .replace('{date}', date)
-    .replace('{time}', time)
-    .replace('{notes}', notes || '');
-
-  return encodeURIComponent(msg);
-}
-
-// Funzione per il messaggio al salone (inviato via email)
-export function generateSalonMessage(bookingData) {
-  const {
-    clientName, phone, serviceId, date, time, notes
-  } = bookingData;
-  const service = getService(serviceId);
-
-  const msg = config.booking.salonWhatsAppMessage
-    .replace('{clientName}', clientName)
-    .replace('{service}', service?.name || 'Servizio')
-    .replace('{date}', date)
-    .replace('{time}', time)
-    .replace('{clientPhone}', phone)
-    .replace('{notes}', notes || '');
-
-  return msg;
-}
-
-// Funzione per generare slot orari disponibili
-export function generateTimeSlots(date, serviceId, staffId) {
-  const day = new Date(date).toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
-  const service = getService(serviceId);
-  const staff = staffId ? config.staff.find(s => s.id === staffId) : null;
-
-  // Orari salone
-  const salonHours = config.hours[day];
-  if (!salonHours || !salonHours.open) return [];
-
-  // Orari staff (se selezionato)
-  let workStart = salonHours.start;
-  let workEnd = salonHours.end;
-  if (staff && staff.schedule[day]?.available) {
-    workStart = staff.schedule[day].start;
-    workEnd = staff.schedule[day].end;
-  }
-
-  const slotDuration = config.booking.slotDuration;
-  const slots = [];
-  let current = new Date(`${date}T${workStart}:00`);
-  const end = new Date(`${date}T${workEnd}:00`);
-
-  while (current < end) {
-    const next = new Date(current.getTime() + slotDuration * 60000);
-    if (next <= end) {
-      const h = current.getHours().toString().padStart(2, '0');
-      const m = current.getMinutes().toString().padStart(2, '0');
-      const timeStr = `${h}:${m}`;
-
-      // Verifica se è un orario passato (se è oggi)
-      const isPast = new Date().toDateString() === current.toDateString() && current < new Date();
-
-      slots.push({ time: timeStr, past: isPast });
-    }
-    current = next;
-  }
-
-  return slots;
-}
-
-// Funzione per verificare disponibilità oraria
-export function isSlotAvailable(slot, date, serviceId, staffId) {
-  const day = new Date(date).toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
-  // Qui potresti aggiungere logiche di prenotazione (es. database mock)
-  return true; // Per ora, tutti gli slot sono disponibili
-}
-
-// Esporta l'intera configurazione
 export default config;
