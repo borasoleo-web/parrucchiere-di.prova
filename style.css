@@ -24,6 +24,7 @@
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --container-max: 1100px;
     --header-height: 80px;
+    --notice-banner-height: 3.5rem;
 }
 
 * {
@@ -87,6 +88,12 @@ header {
     height: var(--header-height);
     display: flex;
     align-items: center;
+    transition: top 0.3s ease;
+}
+
+/* Quando il banner è visibile, sposta l'header in basso */
+body.has-notice-banner header {
+    top: var(--notice-banner-height, 3.5rem);
 }
 
 nav {
@@ -932,10 +939,107 @@ footer {
     display: none !important;
 }
 
+/* Banner alto fisso invisibile quando hidden */
+.notice-banner[hidden] {
+    height: 0;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
 @media (max-width: 768px) {
     .nav-links { display: none; }
     .about-content { grid-template-columns: 1fr; }
     .footer-content { grid-template-columns: 1fr; }
     .form-row { grid-template-columns: 1fr; gap: 0; }
     .booking-form-wrapper { padding: 1.8rem; }
+}
+
+/* ===== EXTRA STYLES FOR BANNER, GALLERY & LEGAL MODAL ===== */
+
+/* Banner Avvisi - Posizionamento sopra l'header */
+.notice-banner {
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 0.75rem 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1001;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+}
+.notice-banner.notice-warning {
+    background: #d9a441;
+    color: #fff;
+}
+.notice-banner.notice-closure {
+    background: #c97d7d;
+    color: #fff;
+}
+.close-banner {
+    position: absolute;
+    right: 1.5rem;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Galleria Lavori Grid */
+.gallery {
+    background-color: var(--white);
+}
+.gallery-grid {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Recensioni Grid */
+.reviews {
+    background-color: var(--light-bg);
+}
+.reviews-grid {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Footer Legale */
+.footer-legal {
+    max-width: var(--container-max);
+    margin: 2rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+.footer-legal p {
+    margin-bottom: 0.4rem;
+}
+.legal-links a {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+.legal-modal-content {
+    text-align: left !important;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+.legal-text {
+    font-size: 0.9rem;
+    color: var(--text-medium);
+    margin: 1.5rem 0;
+    line-height: 1.6;
 }

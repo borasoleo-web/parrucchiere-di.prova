@@ -33,11 +33,16 @@ function renderNoticeBanner() {
     banner.hidden = false;
     banner.className = `notice-banner notice-${config.notice.type || 'info'}`;
     banner.innerHTML = `<strong>${config.notice.title}</strong> ${config.notice.message} ${config.notice.closable ? '<span class="close-banner">×</span>' : ''}`;
+    document.body.classList.add('has-notice-banner');
     if (config.notice.closable) {
-      banner.querySelector('.close-banner').onclick = () => banner.hidden = true;
+      banner.querySelector('.close-banner').onclick = () => {
+        banner.hidden = true;
+        document.body.classList.remove('has-notice-banner');
+      };
     }
   } else {
     banner.hidden = true;
+    document.body.classList.remove('has-notice-banner');
   }
 }
 
