@@ -345,7 +345,11 @@ function initBookingFlow() {
   const btnPrev = document.querySelector('.btn-prev');
 
   btnNext.onclick = () => {
-    if (validateClientInputs() && validateStep(state.currentStep)) {
+    // Step 4: valida dati cliente prima di inviare
+    if (state.currentStep === 4) {
+      if (!validateClientInputs() && state.clientData.name && state.clientData.phone) return;
+    }
+    if (validateStep(state.currentStep)) {
       goToStep(state.currentStep + 1);
     }
   };
