@@ -467,13 +467,29 @@ function handleEmailBooking() {
     Note: state.clientData.notes || 'Nessuna nota'
   };
 
+  const btn = document.querySelector('#booking-actions-final .btn-primary');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = `<span class="spinner"></span> Invio...`;
+  }
+
   fetch(`https://formsubmit.co/ajax/${recipientEmail}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify(payload)
   })
-  .then(() => showSuccessModal(`Richiesta inviata con successo a ${recipientEmail}!`))
-  .catch(() => showSuccessModal('Richiesta registrata! Ti contatteremo presto.'));
+  .then(() => {
+    showSuccessModal(`Richiesta inviata con successo a ${recipientEmail}!`);
+  })
+  .catch(() => {
+    showSuccessModal('Richiesta registrata! Ti contatteremo presto.');
+  })
+  .finally(() => {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = `✉️ Prenota via Email`;
+    }
+  });
 }
 
 function showSuccessModal(msg) {
