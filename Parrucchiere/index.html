@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prenotazioni Online</title>
+    <meta name="description" content="Prenota il tuo appuntamento online in 30 secondi.">
+    <meta name="theme-color" content="#4a5d4e">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Banner Avvisi / Chiusura Ferie (dinamico da salonConfig) -->
+    <div id="notice-banner" class="notice-banner" hidden></div>
+
+    <header id="main-header">
+        <nav>
+            <div class="logo"><!-- Popolato da config --></div>
+            <ul class="nav-links">
+                <li><a href="#about">Chi Siamo</a></li>
+                <li><a href="#services">Servizi</a></li>
+                <li><a href="#staff">Team</a></li>
+                <li><a href="#gallery">Lavori</a></li>
+                <li><a href="#reviews">Recensioni</a></li>
+                <li><a href="#booking">Prenota</a></li>
+                <li><a href="#contatti">Contatti</a></li>
+            </ul>
+            <div class="header-cta"><!-- Popolato da config --></div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1 data-hero-title></h1>
+                <p>Crea il tuo stile con i nostri professionisti. Scegli il servizio, l'orario e prenota in pochi secondi.</p>
+                <div class="hero-actions">
+                    <a href="#booking" class="btn-primary">Prenota Ora</a>
+                    <a href="#services" class="btn-outline">Scopri i Servizi</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>La nostra passione per la bellezza</h2>
+                    <p>Nel nostro salone uniamo tecniche contemporanee, prodotti selezionati e un'attenzione sincera per ogni cliente. Ogni appuntamento è un'esperienza dedicata a te.</p>
+                    <p>Dal 2008 ci occupiamo di capelli con passione, ascoltando i tuoi desideri e consigliandoti il look che valorizza davvero la tua personalità.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=700&fit=crop" alt="Interno salone" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services">
+            <div class="section-header">
+                <h2>I Nostri Servizi</h2>
+                <p>Prezzi trasparenti, durata indicata, consulenza inclusa</p>
+            </div>
+            <div class="services-container" id="services-container"></div>
+        </section>
+
+        <section id="gallery" class="gallery">
+            <div class="section-header">
+                <h2>I Nostri Lavori</h2>
+                <p>Alcuni dei nostri risultati reali</p>
+            </div>
+            <div class="gallery-grid" id="gallery-grid"></div>
+        </section>
+
+        <section id="staff" class="staff">
+            <div class="section-header">
+                <h2>Il Nostro Team</h2>
+                <p>Professionisti esperti al tuo servizio</p>
+            </div>
+            <div class="staff-grid" id="staff-grid"></div>
+        </section>
+
+        <section id="reviews" class="reviews">
+            <div class="section-header">
+                <h2>Dicono di Noi</h2>
+                <p>5,0 ★ su Google — Le parole delle nostre clienti</p>
+            </div>
+            <div class="reviews-grid" id="reviews-grid"></div>
+        </section>
+
+        <section id="booking" class="booking">
+            <div class="section-header">
+                <h2>Prenota il tuo appuntamento</h2>
+                <p>Scegli servizio, operatore, data e orario</p>
+            </div>
+            <div class="booking-form-wrapper">
+                <form id="booking-form" novalidate>
+                    <!-- STEP 1: Servizio -->
+                    <fieldset class="booking-step" data-step="1">
+                        <legend>1. Scegli il servizio</legend>
+                        <div class="service-options" id="service-options"></div>
+                    </fieldset>
+
+                    <!-- STEP 2: Operatore -->
+                    <fieldset class="booking-step" data-step="2" hidden>
+                        <legend>2. Scegli l'operatore</legend>
+                        <div class="staff-options" id="staff-options"></div>
+                        <label class="any-staff-option" id="any-staff-wrapper">
+                            <input type="radio" name="staffOption" value="any">
+                            <span>Primo operatore disponibile</span>
+                        </label>
+                    </fieldset>
+
+                    <!-- STEP 3: Data e Ora -->
+                    <fieldset class="booking-step" data-step="3" hidden>
+                        <legend>3. Scegli data e orario</legend>
+                        <div class="form-group">
+                            <label for="booking-date">Data</label>
+                            <input type="date" id="booking-date" required>
+                            <p class="closed-day-info" id="closed-day-info" hidden></p>
+                        </div>
+                        <div class="form-group">
+                            <label>Orario disponibile</label>
+                            <div class="time-slots" id="time-slots"></div>
+                        </div>
+                    </fieldset>
+
+                    <!-- STEP 4: Dati cliente + Riepilogo + Canali -->
+                    <fieldset class="booking-step" data-step="4" hidden>
+                        <legend>4. I tuoi dati</legend>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="client-name">Nome e Cognome</label>
+                                <input type="text" id="client-name" required placeholder="Mario Rossi">
+                            </div>
+                            <div class="form-group">
+                                <label for="client-phone">Telefono</label>
+                                <input type="tel" id="client-phone" required placeholder="348 000 0000">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="client-notes">Note (opzionale)</label>
+                            <textarea id="client-notes" rows="2" placeholder="Preferenze particolari..."></textarea>
+                        </div>
+
+                        <div class="booking-summary">
+                            <h3>Riepilogo</h3>
+                            <dl class="summary-list">
+                                <dt>Servizio</dt><dd id="summary-service"></dd>
+                                <dt>Operatore</dt><dd id="summary-staff"></dd>
+                                <dt>Data</dt><dd id="summary-date"></dd>
+                                <dt>Ora</dt><dd id="summary-time"></dd>
+                                <dt>Durata</dt><dd id="summary-duration"></dd>
+                                <dt>Prezzo</dt><dd id="summary-price"></dd>
+                            </dl>
+                        </div>
+
+                        <!-- Pulsanti dinamici per i canali attivi -->
+                        <div class="booking-actions-final" id="booking-actions-final"></div>
+                    </fieldset>
+
+                    <!-- Navigazione Wizard -->
+                    <div class="step-navigation">
+                        <button type="button" class="btn-outline btn-prev" hidden>Indietro</button>
+                        <button type="button" class="btn-primary btn-next">Avanti</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contatti">
+        <div class="footer-content">
+            <div class="footer-info">
+                <h3 data-footer-name>Salone Demo</h3>
+                <p><strong>Indirizzo:</strong> <span data-footer-address></span></p>
+                <p><strong>Telefono:</strong> <a href="#" data-footer-phone></a></p>
+                <div class="social-links"></div>
+            </div>
+            <div>
+                <h3>Orari di Apertura</h3>
+                <ul class="hours-list" id="hours-list"></ul>
+            </div>
+        </div>
+        <div class="footer-legal">
+            <p>
+                <span data-legal-company></span> — P.IVA <span data-legal-vat></span> — C.F. <span data-legal-cf></span>
+            </p>
+            <p class="legal-links">
+                <a href="#" id="privacy-link">Privacy Policy</a> ·
+                <a href="#" id="cookie-link">Cookie Policy</a>
+            </p>
+            <p class="copy">&copy; <span id="year"></span> <span data-footer-name>Salone</span>. Tutti i diritti riservati.</p>
+        </div>
+    </footer>
+
+    <!-- Barra Fissa Mobile -->
+    <div class="mobile-action-bar"></div>
+
+    <!-- Modal Successo -->
+    <div class="success-modal" id="success-modal" hidden>
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-icon">✓</div>
+            <h2>Grazie!</h2>
+            <p class="modal-note">La tua richiesta è stata inviata.</p>
+            <button class="btn-primary modal-close" type="button">Chiudi</button>
+        </div>
+    </div>
+
+    <!-- Modal Privacy / Cookie -->
+    <div class="success-modal" id="legal-modal" hidden>
+        <div class="modal-overlay"></div>
+        <div class="modal-content legal-modal-content">
+            <h2 id="legal-modal-title">Privacy Policy</h2>
+            <div class="legal-text" id="legal-modal-body"></div>
+            <button class="btn-primary modal-close legal-close" type="button">Ho capito</button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
