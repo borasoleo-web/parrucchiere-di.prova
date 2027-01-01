@@ -1158,23 +1158,6 @@ function setupModals() {
   const privacyLink = document.getElementById('privacy-link');
   const cookieLink = document.getElementById('cookie-link');
 
-  if (privacyLink && legalModal) {
-    privacyLink.addEventListener('click', (e) => {
-      e.preventDefault();
-      document.getElementById('legal-modal-title').textContent = 'Privacy Policy';
-      document.getElementById('legal-modal-body').textContent =
-        `In conformità al GDPR (Reg. UE 2016/679), i dati raccolti da ${config.legal.companyName} (P.IVA ${config.legal.vatNumber}) vengono utilizzati esclusivamente per la gestione dell'appuntamento richiesto tramite WhatsApp o contatto telefonico. Nessun dato viene ceduto a terzi né salvato su server esterni da questa pagina.`;
-      openModal(legalModal);
-    });
-  }
-
-  if (cookieLink && legalModal) {
-    cookieLink.addEventListener('click', (e) => {
-      e.preventDefault();
-      document.getElementById('legal-modal-title').textContent = 'Cookie Policy';
-      document.getElementById('legal-modal-body').textContent =
-        `Questo sito utilizza esclusivamente risorse tecniche essenziali per la visualizzazione dei font e delle immagini. Non vengono utilizzati cookie di profilazione né tracciamenti pubblicitari di terze parti senza il tuo esplicito consenso.`;
-      openModal(legalModal);
-    });
-  }
+  if (privacyLink) privacyLink.href = config.legal.privacyPolicyUrl;
+  if (cookieLink) cookieLink.href = config.legal.cookiePolicyUrl;
 }
